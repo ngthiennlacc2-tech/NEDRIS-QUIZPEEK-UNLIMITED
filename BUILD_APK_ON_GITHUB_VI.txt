@@ -1,0 +1,18 @@
+CÁCH BUILD APK BẰNG ĐIỆN THOẠI (GITHUB ACTIONS)
+
+1. Tạo tài khoản tại https://github.com nếu chưa có.
+2. Bấm dấu + > New repository. Đặt tên NEDRIS-QUIZPEEK-UNLIMITED, chọn Public hoặc Private, rồi Create repository.
+3. Mở repository vừa tạo > Add file > Upload files.
+4. Giải nén ZIP trên điện thoại. Tải toàn bộ NỘI DUNG bên trong thư mục dự án lên repository (không tải nguyên file ZIP).
+   Quan trọng: phải giữ nguyên thư mục .github/workflows/build.yml. Nếu trình quản lý file ẩn thư mục bắt đầu bằng dấu chấm, hãy bật hiển thị file ẩn.
+5. Bấm Commit changes.
+6. Vào tab Actions. Chọn workflow “Build NEDRIS APK” > Run workflow (nếu chưa tự chạy do push).
+7. Chờ job hoàn tất. Mở lần chạy mới nhất, kéo xuống Artifacts, bấm NEDRIS-QUIZPEEK-UNLIMITED-debug để tải ZIP chứa APK.
+8. Giải nén artifact, mở app-debug.apk và cài đặt. Nếu Android hỏi, cho phép cài ứng dụng từ nguồn này.
+
+LƯU Ý
+- GitHub Actions chỉ biên dịch source; không tự bổ sung mô hình AI.
+- Bản source hiện tại chưa có floating overlay hay chụp màn hình trực tiếp; hiện hỗ trợ chọn ảnh OCR hoặc nhập câu hỏi.
+- Cần mô hình .task tương thích MediaPipe LLM Inference. Chưa có model thì phần AI chưa thể chạy.
+- Đây là APK debug để thử nghiệm, chưa phải bản phát hành Play Store.
+- Nếu build đỏ/thất bại, mở log lỗi trong Actions và gửi ảnh hoặc nội dung lỗi để sửa.
